@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Validate Inputs</title>
+</head>
+<body>
+
+    <h2>Login Form</h2>
+
+    <form onsubmit="return validateForm()">
+        Name: <br>
+        <input type="text" id="name"><br><br>
+
+        Age: <br>
+        <input type="number" id="age"><br><br>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value;
+            let age = document.getElementById("age").value;
+
+            if (name === "") {
+                document.getElementById("message").innerHTML =
+                    "Please enter your name.";
+                return false;
+            }
+
+            if (age === "" || age < 18) {
+                document.getElementById("message").innerHTML =
+                    "You must be 18 years or older to login.";
+                return false;
+            }
+
+            document.getElementById("message").innerHTML =
+                "Login successful! Welcome " + name + ".";
+            return false;
+        }
+    </script>
+
+</body>
+</html>
